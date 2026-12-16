@@ -856,6 +856,7 @@ a.forEach(function(i){if(!i||typeof i!=="object")return;if(i.id==="cc7"||i.id===
 var q=Math.floor(Number(i.q));if(!(q>0))q=1;if(q>99)q=99;
 var it={id:String(i.id||("x"+out.length)),t:String(i.t||"Produk"),v:String(i.v||""),u:String(i.u||""),q:q,p:Number(i.p)||0,a:Number(i.a)||0,base:Number(i.base)||0,fee:Number(i.fee)||0,gameId:String(i.gameId||""),method:String(i.method||"gamepass")};
 if(i.gameId&&(i.id&&String(i.id).startsWith("ff")||String(i.id).startsWith("ml"))){if(it.p>0)out.push(it);return}
+if(it.id==="new_NOKOS WhatsApp_Indonesia"){it.base=2000;it.fee=fee4(it.base);it.p=it.base+it.fee}
 if(it.a){if(validAmt(it.a)){it.base=robuxPriceFor(it.a,it.method);it.fee=0;it.p=it.base}}
 else{var am=AM.filter(function(x){return x.id===it.id})[0];if(am){it.base=am.p;it.fee=fee4(it.base);it.p=it.base+it.fee}else{var ra=ROBLOX_ACCOUNTS.filter(function(x){return x.id===it.id})[0];if(ra){if(ra.soldOut)return;it.base=ra.p;it.fee=fee4(it.base);it.p=it.base+it.fee}}}
 if(it.p>0)out.push(it)});return out}
@@ -887,13 +888,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeCart()
 /* Produk tambahan subscription Handz Store */
 function hsAddNew(title,variant,price){var id="new_"+title+"_"+variant;var f=cart.filter(function(i){return i.id===id})[0];var fee=fee4(price);if(f){if(f.q<99)f.q++}else cart.push({id:id,t:title,v:variant,u:"",q:1,p:price+fee,base:price,fee:fee,a:0});saveCart()}
 function hsRenderNew(view,title,arr){var g=document.getElementById("grid-"+view);if(!g)return;arr.forEach(function(x){var c=h("article","package-card glass");c.appendChild(h("span","package-label",title.toUpperCase()));c.appendChild(h("h3",null,x[0]));c.appendChild(h("div","package-price",rp(x[1])));c.appendChild(h("span","meta","Belum termasuk biaya admin 4%"));c.appendChild(mk("btn full",null,"Beli Sekarang",function(){hsAddNew(title,x[0],x[1]);openCart()}));c.appendChild(mk("btn alt full",null,"+ Keranjang",function(){hsAddNew(title,x[0],x[1]);toast("Ditambahkan ke keranjang")}));g.appendChild(c)})}
-safe("hs-new-products",function(){hsRenderNew("nokos","NOKOS WhatsApp",[["Indonesia",2500]]);hsRenderNew("nokostele","NOKOS Telegram",[["Indonesia",3000]]);hsRenderNew("nokosshopee","NOKOS Shopee",[["Indonesia",2000]]);hsRenderNew("nokosfacebook","NOKOS Facebook",[["Indonesia",2000]]);hsRenderNew("nokostiktok","NOKOS TikTok",[["Indonesia",2000]]);hsRenderNew("ytprem","YouTube Premium",[["1 bulan",10000],["2 bulan",18000],["3 bulan",25000]]);hsRenderNew("spotify","Spotify Premium",[["3 bulan",15000]]);hsRenderNew("discordnitro","Discord Nitro",[["Nitro",22000]]);hsRenderNew("winkvip","Wink VIP",[["Private 7 hari",7000],["Private 14 hari",12000],["Private 1 bulan Android",22000],["Sharing 7 hari",5000],["Sharing 14 hari",8000],["Sharing 1 bulan Android",14000]])});
+safe("hs-new-products",function(){hsRenderNew("nokos","NOKOS WhatsApp",[["Indonesia",2000]]);hsRenderNew("nokostele","NOKOS Telegram",[["Indonesia",3000]]);hsRenderNew("nokosshopee","NOKOS Shopee",[["Indonesia",2000]]);hsRenderNew("nokosfacebook","NOKOS Facebook",[["Indonesia",2000]]);hsRenderNew("nokostiktok","NOKOS TikTok",[["Indonesia",2000]]);hsRenderNew("ytprem","YouTube Premium",[["1 bulan",10000],["2 bulan",18000],["3 bulan",25000]]);hsRenderNew("spotify","Spotify Premium",[["3 bulan",15000]]);hsRenderNew("discordnitro","Discord Nitro",[["Nitro",22000]]);hsRenderNew("winkvip","Wink VIP",[["Private 7 hari",7000],["Private 14 hari",12000],["Private 1 bulan Android",22000],["Sharing 7 hari",5000],["Sharing 14 hari",8000],["Sharing 1 bulan Android",14000]])});
 
 safe("catalog",function(){
   var g=$("#catalogGrid");if(!g)return;
   var items=[
     {v:"am",k:"AM",brandIcon:"am",name:"AM Premium",desc:"Sharing & Gmail pribadi",price:"Mulai Rp1.000",cls:"am-art",label:"PROMO 50%"},
-    {v:"nokos",k:"WA",name:"NOKOS WhatsApp",desc:"Nomor virtual Indonesia",price:"Rp2.500",cls:"new-art",label:"BARU"},
+    {v:"nokos",k:"WA",name:"NOKOS WhatsApp",desc:"Nomor virtual Indonesia",price:"Rp2.000",cls:"new-art",label:"BARU"},
     {v:"nokostele",k:"TG",name:"NOKOS Telegram",desc:"Nomor virtual Indonesia",price:"Rp3.000",cls:"new-art",label:"BARU"},
     {v:"nokosshopee",k:"SH",name:"NOKOS Shopee",desc:"Nomor virtual Indonesia",price:"Rp2.000",cls:"new-art",label:"BARU"},
     {v:"nokosfacebook",k:"FB",name:"NOKOS Facebook",desc:"Nomor virtual Indonesia",price:"Rp2.000",cls:"new-art",label:"BARU"},
